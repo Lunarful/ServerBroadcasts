@@ -1,0 +1,27 @@
+name: ServerBroadcasts
+version: '1.0.0'
+main: com.serverbroadcasts.ServerBroadcasts
+api-version: '1.21'
+author: YourName
+description: Production-ready configurable auto-broadcast plugin with MiniMessage & PlaceholderAPI support.
+
+# PlaceholderAPI is optional. If it's installed, ServerBroadcasts will automatically
+# detect it and expand %placeholders% in broadcasts. If it's not installed, the plugin
+# still works fine and simply skips that step.
+softdepend: [PlaceholderAPI]
+
+commands:
+  serverbroadcast:
+    description: Manage the ServerBroadcasts plugin
+    usage: /serverbroadcast <reload|toggle|send|list|help>
+    aliases: [sb, broadcasts, servb]
+
+permissions:
+  serverbroadcast.reload:
+    description: Allows reloading the ServerBroadcasts configuration
+    default: op
+  serverbroadcast.admin:
+    description: Allows full access to all ServerBroadcasts commands (toggle, send, reload)
+    default: op
+    children:
+      serverbroadcast.reload: true

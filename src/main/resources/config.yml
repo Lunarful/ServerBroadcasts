@@ -1,0 +1,95 @@
+# =====================================================================
+#                          ServerBroadcasts
+# =====================================================================
+# Every broadcast line supports all of the following, mixed freely:
+#
+#   Legacy codes    : &a &c &l &n ...      (classic Minecraft color codes)
+#   Hex colors      : &#39FF14
+#   MiniMessage     : <red> <gradient:blue:aqua> <rainbow> <bold> etc.
+#   PlaceholderAPI  : %player_name% %server_online% ...
+#                     (only expands if the PlaceholderAPI plugin is installed;
+#                      otherwise these are left as plain text)
+#   Custom tokens   : {discord} {vote} {store} — filled in automatically from
+#                     the "placeholders" section below, wherever they appear.
+#
+# After changing this file, run /serverbroadcast reload to apply changes
+# without restarting the server.
+# =====================================================================
+
+settings:
+  # Master on/off switch for the auto-broadcaster.
+  enabled: true
+
+  # How often (in seconds) a broadcast is sent. Default: 300 (5 minutes).
+  interval-seconds: 300
+
+  # true  = pick a random broadcast from the enabled list each cycle
+  # false = cycle through the enabled list in order, looping back to the start
+  random-order: false
+
+# Reusable values. Set these once, then use {discord}, {vote}, {store} inside
+# any broadcast line below and they'll be substituted automatically.
+placeholders:
+  discord: "https://discord.gg/yourinvite"
+  vote: "https://yourserver.com/vote"
+  store: "https://yourstore.tebex.io"
+
+# The rotation of broadcasts. Add, remove, reorder, or disable any entry.
+#
+#   id      - short internal name, used with "/serverbroadcast send <id>"
+#   enabled - set to false to keep an entry in the file without sending it
+#   lines   - one or more lines sent together as a single multi-line broadcast
+broadcasts:
+
+  - id: discord
+    enabled: true
+    lines:
+      - "<gradient:#5865F2:#7289DA>Join our Discord community!</gradient> &7{discord}"
+
+  - id: vote
+    enabled: true
+    lines:
+      - "&a&lVOTE &r&7- Voting only takes 30 seconds and really helps us grow!"
+      - "&7Vote now: &f{vote}"
+
+  - id: buy
+    enabled: true
+    lines:
+      - "&6&lSTORE &7\u00bb &eRanks, crate keys, and other perks are available."
+      - "&7Use &f/buy &7or visit &f{store}"
+
+  - id: rules
+    enabled: true
+    lines:
+      - "&c&lRULES &r&7- Please make sure you've read the server rules."
+      - "&7Use &f/rules &7to view them at any time."
+
+  - id: new-player-tip
+    enabled: true
+    lines:
+      - "&b&lTIP &r&7- New here? Use &f/spawn &7to return to spawn at any time."
+
+  - id: events
+    enabled: false
+    lines:
+      - "&d&lEVENT &r&7- Check &f/events &7to see what's happening this week!"
+
+  - id: seasonal
+    enabled: false
+    lines:
+      - "<gradient:red:white>\u2744 Winter Update is live! \u2744</gradient> &7Vote today for bonus seasonal rewards."
+
+# System messages used by the plugin itself.
+messages:
+  reload-success: "&aServerBroadcasts configuration reloaded successfully."
+  no-permission: "&cYou do not have permission to do that."
+  toggled-on: "&aAuto-broadcasting has been enabled."
+  toggled-off: "&cAuto-broadcasting has been disabled."
+  unknown-id: "&cNo broadcast found with that id. Use /serverbroadcast list to see valid ids."
+  usage-send: "&cUsage: /serverbroadcast send <id>"
+  help:
+    - "&6&lServerBroadcasts &7Commands:"
+    - "&e/serverbroadcast reload &7- Reload the configuration"
+    - "&e/serverbroadcast toggle &7- Enable/disable auto-broadcasting"
+    - "&e/serverbroadcast send <id> &7- Immediately send one broadcast"
+    - "&e/serverbroadcast list &7- List all configured broadcast ids"
